@@ -19,7 +19,7 @@ Penerapan OOP: pewarisan (`BaseRepository`, `StoreException`), komposisi (`Order
 ## Instalasi
 1. Clone repository:
    ```bash
-   git clone <url-repository>
+   git clone <https://github.com/I-Gede-Ardhika/Tugas-Besar_Praktikum-PBO-A_Kelompok-5>
    cd <Tugas-Besar_Praktikum-PBO-A_Kelompok-5>
    ```
 2. Pastikan PHP 8.4+, Composer, dan MySQL sudah terpasang (ekstensi `pdo_mysql` aktif).
@@ -117,4 +117,5 @@ Sequence Diagram (checkout): file sumber PlantUML ada di `docs/diagram/sequence-
 ## Tim Pengembang
 | Nama | NPM | Kontribusi |
 | Nabil Nugraha Syamdjaya | 4525210052 | File dalam folder database, routes, docs, dan ppt.|
+
 | I Gede Ardhika Arimbawa Tangkas | 4525210080 | File dalam folder app, test,  pembuatan README.md, running di thunderclient, pembuatan laporan word.|
