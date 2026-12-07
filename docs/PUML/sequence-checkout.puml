@@ -1,0 +1,34 @@
+@startuml sequence
+title Sequence Diagram - Checkout Pesanan
+actor Client
+participant OrderController
+participant OrderService
+participant CustomerRepositoryInterface as CustRepo
+participant ProductRepositoryInterface as ProdRepo
+participant OrderRepositoryInterface as OrdRepo
+participant PaymentProcessorFactory as Factory
+participant PaymentProcessorInterface as Processor
+
+Client -> OrderController : POST /api/orders
+OrderController -> OrderController : validate request
+OrderController -> OrderService : checkout(customerId, method, items)
+activate OrderService
+OrderService -> CustRepo : findOrFail(customerId)
+loop setiap item
+  OrderService -> ProdRepo : findOrFail(productId)
+  OrderService -> ProdRepo : decreaseStock(product, qty)
+  alt stok tidak cukup
+    ProdRepo --> OrderService : throw InsufficientStockException
+    OrderService --> Client : 422 JSON (rollback)
+  end
+end
+OrderService -> OrdRepo : createWithItems(orderData, lines)
+OrderService -> Factory : make(method)
+Factory --> OrderService : Processor
+OrderService -> Processor : charge(total)
+Processor --> OrderService : payment reference
+OrderService -> OrdRepo : updateStatus(order, Paid)
+OrderService --> OrderController : Order
+deactivate OrderService
+OrderController --> Client : 201 JSON
+@enduml

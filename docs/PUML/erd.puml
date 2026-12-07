@@ -1,0 +1,66 @@
+@startuml erd
+title ERD - Sistem Pembelian Toko Elektronik
+hide circle
+skinparam linetype ortho
+
+entity categories {
+  * id : bigint <<PK>>
+  --
+  name : varchar(100)
+  slug : varchar(120) <<unique>>
+  created_at, updated_at
+}
+
+entity products {
+  * id : bigint <<PK>>
+  --
+  category_id : bigint <<FK>>
+  name : varchar(150)
+  sku : varchar(50) <<unique>>
+  description : text
+  price : decimal(14,2)
+  stock : int unsigned
+  created_at, updated_at
+}
+
+entity customers {
+  * id : bigint <<PK>>
+  --
+  name : varchar(100)
+  email : varchar(150) <<unique>>
+  phone : varchar(20)
+  address : text
+  created_at, updated_at
+}
+
+entity orders {
+  * id : bigint <<PK>>
+  --
+  code : varchar(20) <<unique>>
+  customer_id : bigint <<FK>>
+  status : varchar(20)
+  payment_method : varchar(20)
+  subtotal : decimal(14,2)
+  fee : decimal(14,2)
+  total : decimal(14,2)
+  payment_reference : varchar(50)
+  paid_at : timestamp
+  created_at, updated_at
+}
+
+entity order_items {
+  * id : bigint <<PK>>
+  --
+  order_id : bigint <<FK>>
+  product_id : bigint <<FK>>
+  quantity : int unsigned
+  unit_price : decimal(14,2)
+  subtotal : decimal(14,2)
+  created_at, updated_at
+}
+
+categories ||--o{ products
+customers  ||--o{ orders
+orders     ||--|{ order_items
+products   ||--o{ order_items
+@enduml

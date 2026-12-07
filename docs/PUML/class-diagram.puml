@@ -1,0 +1,94 @@
+@startuml class
+skinparam classAttributeIconSize 0
+title Class Diagram - Sistem Pembelian Toko Elektronik
+
+package "Enums" {
+  enum OrderStatus { Pending Paid Shipped Completed Cancelled
+    +label(): string
+    +allowedTransitions(): array
+    +canTransitionTo(target): bool
+    +isFinal(): bool }
+  enum PaymentMethod { BankTransfer EWallet Cod
+    +label(): string
+    +fee(subtotal): float
+    +requiresImmediatePayment(): bool
+    +processorClass(): string }
+}
+
+package "Exceptions" {
+  abstract class StoreException { {abstract} +statusCode(): int
+    {abstract} +context(): array
+    +render(): JsonResponse }
+  class InsufficientStockException { +productId +productName +requested +available }
+  class ProductNotFoundException { +productId }
+  class InvalidOrderTransitionException { +orderCode +from +to }
+  class PaymentFailedException { +method +amount +reason }
+  StoreException <|-- InsufficientStockException
+  StoreException <|-- ProductNotFoundException
+  StoreException <|-- InvalidOrderTransitionException
+  StoreException <|-- PaymentFailedException
+}
+
+package "Contracts" {
+  interface RepositoryInterface { +all() +find(id) +create(data) }
+  interface ProductRepositoryInterface { +findOrFail(id) +decreaseStock() +increaseStock() }
+  interface CustomerRepositoryInterface { +findOrFail(id) }
+  interface OrderRepositoryInterface { +findOrFail(id) +createWithItems() +updateStatus() }
+  interface PaymentProcessorInterface { +method(): PaymentMethod +charge(amount): string }
+  RepositoryInterface <|-- ProductRepositoryInterface
+  RepositoryInterface <|-- CustomerRepositoryInterface
+  RepositoryInterface <|-- OrderRepositoryInterface
+}
+
+package "Repositories" {
+  abstract class BaseRepository { #model: Model +all() +find() +create() }
+  class ProductRepository
+  class CustomerRepository
+  class OrderRepository
+  BaseRepository <|-- ProductRepository
+  BaseRepository <|-- CustomerRepository
+  BaseRepository <|-- OrderRepository
+  RepositoryInterface <|.. BaseRepository
+  ProductRepositoryInterface <|.. ProductRepository
+  CustomerRepositoryInterface <|.. CustomerRepository
+  OrderRepositoryInterface <|.. OrderRepository
+}
+
+package "Payments" {
+  class BankTransferProcessor
+  class EWalletProcessor
+  class CashOnDeliveryProcessor
+  class PaymentProcessorFactory { +make(method): PaymentProcessorInterface }
+  PaymentProcessorInterface <|.. BankTransferProcessor
+  PaymentProcessorInterface <|.. EWalletProcessor
+  PaymentProcessorInterface <|.. CashOnDeliveryProcessor
+  PaymentProcessorFactory ..> PaymentProcessorInterface : creates
+}
+
+package "Models" {
+  class Category
+  class Product
+  class Customer
+  class Order
+  class OrderItem
+  Category "1" o-- "*" Product
+  Customer "1" o-- "*" Order
+  Order "1" *-- "1..*" OrderItem : composition
+  OrderItem "*" --> "1" Product
+  Order ..> OrderStatus
+  Order ..> PaymentMethod
+}
+
+class OrderService { +checkout(customerId, method, items): Order
+  +changeStatus(orderId, target): Order }
+OrderService *-- ProductRepositoryInterface
+OrderService *-- CustomerRepositoryInterface
+OrderService *-- OrderRepositoryInterface
+OrderService *-- PaymentProcessorFactory
+
+class ProductController
+class OrderController
+ProductController --> ProductRepositoryInterface
+OrderController --> OrderService
+OrderController --> OrderRepositoryInterface
+@enduml
