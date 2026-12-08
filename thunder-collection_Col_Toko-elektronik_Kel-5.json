@@ -1,0 +1,200 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Col_Toko-elektronik_Kel-5",
+    "collectionId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+    "dateExported": "2026-12-07T13:06:15.332Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "7389928e-fda9-4fe8-adc1-32f49cfb0369",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "patch status order",
+            "url": "http://127.0.0.1:8000/api/orders/1/status",
+            "method": "PATCH",
+            "sortNum": 10000,
+            "created": "2026-12-06T13:10:15.419Z",
+            "modified": "2026-12-06T13:10:15.419Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{ \"status\": \"shipped\" }"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "1a236c46-9cf0-4e47-a06a-4f0ecdef3aa1",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "check order",
+            "url": "http://127.0.0.1:8000/api/orders",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-06T13:11:18.059Z",
+            "modified": "2026-12-06T13:11:18.059Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{ \"status\": \"shipped\" }"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "8696e5b3-4598-4025-988c-0ab03b94d10e",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "check produk",
+            "url": "http://127.0.0.1:8000/api/products",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-06T13:17:45.151Z",
+            "modified": "2026-12-06T13:17:45.151Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{ \"status\": \"shipped\" }"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "da3aafad-5500-47cc-9be7-82b5fd206397",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "check produk id 1",
+            "url": "http://127.0.0.1:8000/api/products/1",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-06T13:18:40.849Z",
+            "modified": "2026-12-06T13:18:40.849Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{ \"status\": \"shipped\" }"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "29256815-f285-4a8b-aac4-aa8a3735ca39",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "post produk baru",
+            "url": "http://127.0.0.1:8000/api/products",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-06T13:23:35.017Z",
+            "modified": "2026-12-06T13:23:35.017Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"category_id\": 1,\r",
+                    "  \"name\": \"Laptop Asus ROG\",\r",
+                    "  \"sku\": \"LTP-ROG\",\r",
+                    "  \"description\": \"Produk elektronik Laptop Asus Republic Of Gamers\",\r",
+                    "  \"price\": 12000000,\r",
+                    "  \"stock\": 5\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "ede69a51-0d90-4573-80da-4447ec6c85c4",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "post transfer bank",
+            "url": "http://127.0.0.1:8000/api/orders",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-06T13:26:24.318Z",
+            "modified": "2026-12-06T13:26:24.318Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"customer_id\": 1,\r",
+                    "  \"payment_method\": \"bank_transfer\",\r",
+                    "  \"items\": [\r",
+                    "    { \"product_id\": 1, \"quantity\": 2 },\r",
+                    "    { \"product_id\": 6, \"quantity\": 1 }\r",
+                    "  ]\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "cf814fa5-b199-4401-94f5-6012bccfc257",
+            "colId": "b217e727-dd24-4a69-b181-42ae63fca5a2",
+            "containerId": "",
+            "name": "check order 1",
+            "url": "http://127.0.0.1:8000/api/orders/1",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-12-06T13:27:31.594Z",
+            "modified": "2026-12-06T13:27:31.594Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"customer_id\": 1,\r",
+                    "  \"payment_method\": \"bank_transfer\",\r",
+                    "  \"items\": [\r",
+                    "    { \"product_id\": 1, \"quantity\": 2 },\r",
+                    "    { \"product_id\": 6, \"quantity\": 1 }\r",
+                    "  ]\r",
+                    "}"
+                ],
+                "form": []
+            }
+        }
+    ],
+    "ref": "ZYIsEDl9usCnjKL9sZ7DJDRD4N2EekM-NsvMEAXClsWAs3EXHGUIXXMLH51gbZHswFDhDrdppkRtmyNyoMObjQ"
+}
